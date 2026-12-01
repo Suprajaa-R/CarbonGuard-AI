@@ -1,0 +1,491 @@
+CarbonGuard AI
+An Agentic AI Framework for Adaptive Evidence Collection and MRV Assistance in Afforestation Carbon Projects
+COMPLETE PROJECT DOCUMENT
+Prepared for: Final-Year College Project / Project Proposal / PPT Preparation
+
+Abstract
+CarbonGuard AI is an agentic artificial intelligence framework designed to assist Monitoring, Reporting and Verification (MRV) evidence workflows for afforestation and reforestation carbon projects. Carbon-project evidence can be distributed across project documents, geographic boundaries, monitoring records, satellite observations and methodology or compliance requirements. When evidence is incomplete or inconsistent, verification work may require repeated analysis and collection of additional information.
+The proposed system introduces an adaptive multi-agent architecture in which a supervisor agent interprets the project state, creates an evidence-collection plan, selects appropriate tools or specialized agents, evaluates the resulting evidence and determines whether the project is ready for human review. When validation fails, a reflection agent identifies the root cause of the failure and dynamically replans the next action instead of blindly repeating the same workflow. The system maintains short-term workflow state, persistent project memory and an auditable decision trail.
+The proposed MVP focuses on afforestation and reforestation projects. It combines document intelligence, satellite-derived vegetation indicators such as NDVI, a configurable evidence checklist, dynamic planning, reflection, replanning and human-in-the-loop review. CarbonGuard AI is positioned as a verification-assistance and decision-support prototype; it does not independently certify carbon credits or replace accredited verification agencies.
+1. Final Project Title
+CarbonGuard AI: An Agentic AI Framework for Adaptive Evidence Collection and MRV Assistance in Afforestation Carbon Projects
+Short description: An autonomous multi-agent system that collects and evaluates project documents and satellite-derived vegetation evidence, identifies evidence gaps, dynamically replans verification tasks, and prepares an auditable MRV assistance report for human review.
+2. Problem Statement
+Carbon projects require Monitoring, Reporting and Verification (MRV) to demonstrate project progress and support credible carbon accounting. The evidence needed during MRV can be fragmented across project proposals, monitoring reports, project boundaries, land or project documentation, satellite observations and methodology-specific requirements.
+Existing digital systems commonly follow a fixed workflow such as collecting data, analysing it and generating a report. Such workflows do not inherently decide what evidence is required next, which source should be used, why a validation attempt failed, whether collecting additional satellite data would solve the actual problem, or when the case should be escalated to a human reviewer.
+Therefore, there is a need for an adaptive evidence-management system capable of understanding the current verification state, planning the next action, selecting appropriate analytical tools, evaluating evidence sufficiency, diagnosing failures and dynamically replanning its workflow.
+3. Proposed Solution
+CarbonGuard AI is proposed as an AI-assisted MRV evidence coordinator. Given project metadata, supporting documents, geographic information and monitoring periods, the system autonomously constructs and updates an evidence-verification plan.
+Understand Project
+        ↓
+Identify Evidence Requirements
+        ↓
+Create Dynamic Verification Plan
+        ↓
+Select Appropriate Agent / Tool
+        ↓
+Collect and Analyze Evidence
+        ↓
+Validate Evidence
+        ↓
+Evidence Sufficient?
+   ↙                    ↘
+ NO                      YES
+ ↓                        ↓
+Reflect               Generate Report
+ ↓                        ↓
+Replan                Human Review
+ ↓
+Execute New Action
+4. Important Project Positioning and Research Corrections
+CarbonGuard AI must not claim to officially validate, verify or certify carbon credits. It is an AI-assisted evidence and MRV decision-support prototype.
+An increase in NDVI must not be presented as proof that a project generated a specific quantity of carbon credits. NDVI is used as a satellite-derived vegetation indicator and should be interpreted together with other evidence.
+The project's novelty should not be described simply as 'AI + satellite imagery + carbon MRV'. Existing research and digital MRV work already combine these areas.
+The central contribution is the adaptive agentic orchestration layer: dynamic planning, tool selection, root-cause reflection, replanning, persistent state, auditability and human review.
+For an MVP, the project should focus on afforestation/reforestation rather than attempting every type of carbon project.
+Do not claim integration with an official India Carbon Registry API unless actual documented access and implementation are available. Use a configurable compliance or methodology knowledge base instead.
+5. Main Objective
+To develop an agentic AI system capable of autonomously planning, executing, evaluating and replanning evidence-verification tasks for afforestation and reforestation carbon projects using project documents, satellite-derived vegetation indicators, configurable evidence requirements, persistent memory and human-in-the-loop review.
+6. Specific Objectives
+Accept project metadata, location or boundary information and supporting documents.
+Understand the project type, monitoring period and currently available evidence.
+Identify evidence requirements using a configurable checklist or knowledge base.
+Generate a dynamic evidence-verification plan.
+Analyze uploaded documents and extract relevant project information.
+Retrieve and analyze satellite-derived vegetation indicators for the project area.
+Evaluate evidence completeness and identify inconsistencies or missing evidence.
+Determine the root cause when validation fails.
+Dynamically replan the workflow and select the most appropriate next action.
+Maintain persistent memory of projects, evidence, actions, validation attempts and feedback.
+Generate an auditable MRV assistance report.
+Route final results to a human reviewer for approval, rejection or further evidence requests.
+7. Scope of the MVP
+Primary focus: Afforestation / Reforestation carbon projects.
+8. Overall System Architecture
+                         USER
+                           │
+                           ▼
+               ┌─────────────────────────┐
+               │ Project Registration    │
+               │ Documents + Location    │
+               └────────────┬────────────┘
+                            │
+                            ▼
+               ┌─────────────────────────┐
+               │ Project Understanding   │
+               │        Agent            │
+               └────────────┬────────────┘
+                            │
+                            ▼
+               ┌─────────────────────────┐
+               │ Supervisor / Planning   │
+               │        Agent            │
+               └────────────┬────────────┘
+                            │
+           ┌────────────────┼─────────────────┐
+           ▼                ▼                 ▼
+     Document Agent   Satellite Agent   Knowledge Agent
+           │                │                 │
+           └────────────────┼─────────────────┘
+                            ▼
+               ┌─────────────────────────┐
+               │ Evidence Evaluation &   │
+               │ Consistency Engine      │
+               └────────────┬────────────┘
+                            │
+                     Evidence sufficient?
+                      ↙             ↘
+                    NO               YES
+                    ↓                 ↓
+           Reflection Agent       Report Agent
+                    │                 │
+                    ▼                 ▼
+              Dynamic Replan      Human Reviewer
+                    │              ↙     ↘
+                    └──────────→ Approve  Reject
+                                          │
+                                          ▼
+                                    Feedback → Replan
+9. Agent Architecture
+9.1 Project Understanding Agent
+Purpose: Converts raw project inputs into a structured project profile.
+Identify project type.
+Extract location and project boundary information.
+Determine baseline and monitoring periods.
+Create an inventory of uploaded documents.
+Identify initially available and missing evidence.
+Example Output
+Project Type: Afforestation
+Monitoring Period: 2024–2026
+Available: Project Proposal, Monitoring Report, Coordinates
+Missing: Land Documentation
+9.2 Supervisor / Planning Agent
+Purpose: Acts as the decision-making coordinator of the system.
+Receives the overall verification goal and current state.
+Determines which evidence is required.
+Creates a plan instead of following one permanently fixed sequence.
+Selects the next specialized agent or tool.
+Updates the plan after observations and validation results.
+Possible Decisions
+1. Analyze project documents
+2. Retrieve satellite observations
+3. Search methodology knowledge base
+4. Request missing evidence
+5. Escalate to human review
+9.3 Document Intelligence Agent
+Read PDF and DOCX documents.
+Extract dates, locations, activities and monitoring information.
+Identify missing information.
+Detect possible inconsistencies between documents.
+Return structured evidence to the evaluation layer.
+9.4 Satellite Evidence Agent
+Accept project boundary and monitoring periods.
+Retrieve suitable satellite observations.
+Perform basic quality checks such as cloud filtering.
+Calculate NDVI or other selected vegetation indicators.
+Compare baseline and monitoring periods.
+Return evidence with assumptions and limitations.
+Project Boundary + Time Periods
+            ↓
+Satellite Image Selection
+            ↓
+Quality / Cloud Check
+            ↓
+NDVI Calculation
+            ↓
+Temporal Comparison
+            ↓
+Vegetation Change Indicator
+9.5 Knowledge / Checklist Agent
+Purpose: Retrieves applicable methodology guidance and configurable evidence requirements.
+Search a curated knowledge base.
+Retrieve relevant checklist items.
+Support evidence requirement identification.
+Avoid unsupported legal or compliance conclusions.
+Provide source-linked or configurable guidance to the evaluation agent.
+9.6 Evidence Evaluation and Consistency Agent
+Purpose: Determines whether sufficient evidence has been collected for the configured workflow.
+Example output: Evidence Completeness Score = 83%. Primary gap: land/project documentation. Recommended action: request the missing evidence.
+9.7 Compliance Assistance Agent
+For the MVP, this component should use a configurable evidence or methodology checklist rather than claiming automatic regulatory certification. It compares collected evidence against configured requirements and produces flags, missing items and explanatory notes.
+9.8 Reflection and Replanning Agent
+This agent is one of the strongest components demonstrating genuine agentic behaviour.
+Validation Failed
+       ↓
+Reflection Agent
+       ↓
+Why did it fail?
+       ↓
+Identify Root Cause
+       ↓
+Would repeating the previous action help?
+       ↓
+If No → Select Alternative Action
+       ↓
+Create Revised Plan
+       ↓
+Execute and Re-evaluate
+Example: If land documentation is missing, the system should not blindly collect more satellite images. The reflection agent identifies the root cause and changes the plan to request the required document.
+9.9 Report Generation Agent
+Generate an MRV assistance report.
+Summarize project information.
+List collected evidence.
+Present satellite-derived indicators.
+Show detected gaps and inconsistencies.
+Include checklist results.
+Include the agent decision trail.
+Clearly state limitations and the need for human review.
+9.10 Human Feedback Agent
+Accept approval.
+Accept rejection.
+Accept a request for additional evidence.
+Convert reviewer feedback into structured workflow tasks.
+Return the task to the supervisor for replanning when necessary.
+10. Core Agentic Workflow
+The project should be implemented as a graph with conditional routing rather than as a simple fixed chain.
+START
+  ↓
+Understand Project
+  ↓
+Create / Update Plan
+  ↓
+Select Next Agent or Tool
+  ↓
+Execute Action
+  ↓
+Observe Result
+  ↓
+Evaluate Evidence
+  ↓
+Evidence Sufficient?
+  ├── YES → Generate Report → Human Review
+  └── NO  → Reflect → Replan → Select Next Action
+11. Why CarbonGuard AI Is Truly Agentic
+Goal-oriented planning.
+Autonomous selection of tools and specialized agents.
+Observation and evaluation after each significant action.
+Reflection on failure causes.
+Dynamic replanning.
+Short-term and long-term memory.
+Auditable decisions.
+Human approval for critical outcomes.
+12. Satellite Analysis and NDVI
+For the MVP, NDVI can be used as a satellite-derived indicator of vegetation condition or change.
+NDVI = (NIR - RED) / (NIR + RED)
+Recommended interpretation: The system observed a positive change in satellite-derived vegetation conditions during the selected monitoring period.
+Do not interpret an NDVI increase as direct proof of carbon sequestration or as proof that a project generated a specific quantity of carbon credits. Formal carbon accounting can require additional methodology-specific evidence, uncertainty treatment and other measurements.
+13. Evidence Sufficiency Model
+The MVP may calculate an illustrative evidence completeness score using configured required categories.
+Evidence Score =
+(Weighted available evidence / Total weighted required evidence) × 100
+Example categories:
+The score should be presented as a workflow-assistance metric, not as an official regulatory or certification score.
+14. Reflection Scenario: Key Demo
+This is recommended as the strongest end-to-end demonstration during project review.
+INPUT
+Project Proposal ✓
+Monitoring Report ✓
+Coordinates ✓
+Land Documentation ✗
+
+PLAN
+1. Analyze documents
+2. Analyze satellite-derived vegetation evidence
+3. Evaluate evidence
+
+RESULT
+Evidence Completeness = 83%
+Missing = Land Documentation
+
+REFLECTION
+Root Cause = Missing document
+Would more satellite data solve this? No
+
+REPLAN
+Request missing land documentation
+
+NEW EVIDENCE RECEIVED
+        ↓
+Re-run evaluation
+        ↓
+Evidence sufficient
+        ↓
+Generate report
+        ↓
+Human review
+15. Memory Architecture
+15.1 Short-Term Workflow State
+Current goal
+Current plan
+Completed tasks
+Failed tasks
+Available evidence
+Missing evidence
+Agent observations
+Human feedback
+state = {
+    "goal": "Assess evidence sufficiency",
+    "current_plan": [],
+    "available_evidence": [],
+    "missing_evidence": [],
+    "completed_tasks": [],
+    "failed_tasks": [],
+    "human_feedback": None
+}
+15.2 Long-Term Memory
+Use PostgreSQL to store persistent project information and workflow history.
+Projects
+Project documents
+Evidence records
+Agent actions
+Validation results
+Reports
+Human feedback
+Audit trail
+15.3 Semantic / Knowledge Memory
+Use ChromaDB or another retrieval store for curated methodology guidance, configurable checklists, project knowledge and reviewer feedback.
+16. Database Design
+16.1 Projects
+CREATE TABLE projects (
+    project_id SERIAL PRIMARY KEY,
+    project_name VARCHAR(255),
+    project_type VARCHAR(100),
+    location_lat DECIMAL,
+    location_lon DECIMAL,
+    baseline_start DATE,
+    monitoring_end DATE,
+    status VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+16.2 Agent Actions
+CREATE TABLE agent_actions (
+    action_id SERIAL PRIMARY KEY,
+    project_id INTEGER REFERENCES projects(project_id),
+    agent_name VARCHAR(100),
+    action_type VARCHAR(100),
+    input_summary TEXT,
+    output_summary TEXT,
+    reason TEXT,
+    status VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+16.3 Additional Recommended Tables
+17. Auditability and Explainability
+Every significant agent action should record what was done, why it was selected, which tool was used, what result was obtained and what happened next.
+18. Human-in-the-Loop Architecture
+AI Analysis
+     ↓
+Evidence and Risk Summary
+     ↓
+Human Reviewer
+   ↙      ↓       ↘
+Approve  Edit    Reject
+   ↓       ↓        ↓
+ Final   Resume   Feedback
+         Workflow    ↓
+                    Replan
+The human reviewer remains responsible for critical decisions. The AI system assists with evidence organization, analysis and recommendations.
+19. India Context
+The project can be motivated using India's evolving carbon-market and Carbon Credit Trading Scheme context. However, the system should be presented as a research prototype for AI-assisted evidence management and MRV workflow support rather than as an official verification or registry system.
+For the PPT, the safest wording is: 'The framework is designed to be adaptable to evolving methodology and evidence requirements through configurable knowledge bases and checklists.'
+20. Recommended Technology Stack
+21. LangGraph-Oriented Workflow
+START
+  ↓
+understand_project
+  ↓
+plan
+  ↓
+conditional_router
+  ├── document_agent
+  ├── satellite_agent
+  ├── knowledge_agent
+  ├── request_evidence
+  └── human_review
+          ↓
+       evaluate
+          ↓
+   sufficient?
+    ├── YES → report → human_review → END / feedback
+    └── NO  → reflect → replan → conditional_router
+22. User Interface Design
+22.1 Dashboard
+Total projects
+Projects under analysis
+Projects needing evidence
+Projects ready for human review
+22.2 Project Registration
+Project name
+Project type
+Coordinates or boundary
+Baseline period
+Monitoring period
+Document upload
+22.3 Agent Activity View
+✓ Project Understanding Agent
+  Extracted project information
+
+✓ Planning Agent
+  Created evidence collection plan
+
+✓ Satellite Agent
+  Completed vegetation analysis
+
+⚠ Evaluation Agent
+  Missing evidence detected
+
+🔄 Reflection Agent
+  Updated plan
+
+⏳ Waiting for additional evidence / human review
+22.4 Evidence Dashboard
+Evidence completeness status
+Missing categories
+Consistency flags
+NDVI comparison
+Agent decision timeline
+22.5 Human Review Page
+Approve
+Reject
+Request additional evidence
+Add reviewer comments
+23. End-to-End Demonstration Scenario
+The user registers an afforestation project and uploads a proposal, monitoring report and project coordinates.
+The Project Understanding Agent extracts project type, monitoring period and currently available evidence.
+The Supervisor creates a plan to analyze documents, retrieve vegetation indicators and evaluate evidence sufficiency.
+The Document Agent extracts dates and relevant project information.
+The Satellite Agent compares selected baseline and monitoring periods.
+The Evaluation Agent finds that required land/project evidence is missing.
+The Reflection Agent identifies the missing document as the root cause.
+The Supervisor revises the plan and requests the missing evidence instead of unnecessarily repeating satellite analysis.
+After the evidence is supplied, the system re-evaluates the project.
+The Report Agent generates an auditable MRV assistance report.
+A human reviewer approves, rejects or requests additional evidence.
+If rejected, reviewer feedback is converted into new tasks and the workflow can replan.
+24. Evaluation Metrics
+25. Proposed Test Scenarios
+26. Research Novelty / Contribution
+The project should not claim that AI-based carbon monitoring or digital MRV is entirely new. Existing systems and research already explore satellite imagery, AI, machine learning and digital MRV.
+The proposed contribution is:
+An adaptive agentic orchestration layer for carbon-project evidence verification that dynamically selects evidence-collection actions, evaluates evidence sufficiency, diagnoses verification failures, replans tasks based on root causes, preserves an auditable decision trail and incorporates human feedback into subsequent actions.
+Existing Digital MRV
+Data Collection
+      ↓
+Analysis
+      ↓
+Report
+
+CarbonGuard AI
+Goal
+ ↓
+Plan
+ ↓
+Collect / Select Tool
+ ↓
+Evaluate
+ ↓
+Failure?
+ ↙      ↘
+Yes      No
+ ↓        ↓
+Reflect  Report
+ ↓
+Replan
+ ↓
+New Action
+27. PPT-Ready Slide Structure
+28. Strongest Slides for Project Review
+Overall System Architecture
+Reflection and Dynamic Replanning
+Why CarbonGuard AI Is Truly Agentic
+Human-in-the-Loop Architecture
+End-to-End Demonstration Scenario
+Research Novelty
+29. Final PPT Problem Statement
+Carbon projects require the collection and evaluation of evidence from multiple sources such as project documents, geographic information, monitoring records and satellite observations. Existing digital workflows are generally fixed and may not intelligently determine what evidence is required next or how to respond when validation fails. CarbonGuard AI addresses this problem through an adaptive multi-agent framework that plans evidence collection, selects appropriate analytical tools, evaluates evidence sufficiency, identifies the root cause of failures and dynamically replans its actions while maintaining an auditable decision trail and involving human reviewers in critical decisions.
+30. Final PPT Solution Statement
+CarbonGuard AI is an adaptive multi-agent system designed to assist MRV evidence workflows for afforestation and reforestation carbon projects. The system autonomously understands project information, creates an evidence-collection plan, selects appropriate analytical tools, evaluates evidence sufficiency, identifies the root cause of verification failures and dynamically replans its actions. Significant decisions are recorded in an auditable trail, while final outcomes remain subject to human review.
+31. Final One-Line Explanation
+CarbonGuard AI is an agentic AI system that intelligently manages carbon-project evidence workflows by planning, collecting, evaluating, reflecting and replanning until sufficient evidence is available for human review.
+32. Conclusion
+CarbonGuard AI transforms a conventional fixed MRV evidence workflow into an adaptive, goal-driven agentic system. Its central value is not merely document analysis or NDVI calculation; rather, it is the ability to decide what should happen next, observe the outcome, diagnose failures, avoid unnecessary repeated actions, dynamically replan and preserve an auditable history of decisions. By limiting the MVP to afforestation and reforestation projects and retaining human oversight for critical outcomes, the project remains technically achievable, academically defensible and suitable for a final-year implementation.
+33. Future Scope
+Support additional carbon-project categories.
+Add methodology-specific evidence templates.
+Integrate additional remote-sensing indicators.
+Incorporate field measurements where available.
+Improve uncertainty and data-quality handling.
+Support multilingual reports.
+Add more advanced geospatial change detection.
+Integrate authenticated external systems where officially available.
+Evaluate with domain experts and larger project datasets.
+34. Research and Documentation References
+The following sources informed the research-oriented positioning and technical direction of this project:
+Bureau of Energy Efficiency / Government of India – Indian carbon market and Carbon Credit Trading Scheme information. https://beeindia.gov.in/show_content.php?lang=1&level=1&lid=294&ls_id=116
+Verra – VM0047: Afforestation, Reforestation and Revegetation methodology. https://verra.org/methodologies/vm0047-afforestation-reforestation-and-revegetation-v1-1/
+Google Earth Engine Documentation – Normalized difference and Earth Engine documentation for vegetation-index workflows. https://developers.google.com/earth-engine/apidocs/ee-image-normalizeddifference
+LangChain / LangGraph Documentation – Human-in-the-loop workflow and stateful execution concepts. https://docs.langchain.com/oss/python/langchain/human-in-the-loop
+Press Information Bureau, Government of India – Indian Carbon Credit Trading Scheme and institutional context. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198780&lang=1&reg=3
+ScienceDirect research – Recent research context on digital forest-carbon MRV, traceability and verification-oriented workflows. https://www.sciencedirect.com/science/article/pii/S2667010026002283
+Additional research context – Remote sensing and AI work in carbon-monitoring and related workflows. https://www.sciencedirect.com/science/article/pii/S0378112726002070
+Note: Regulatory and methodology requirements may evolve. For implementation or formal deployment, the applicable official rules and methodology documents should be checked at the time of use.

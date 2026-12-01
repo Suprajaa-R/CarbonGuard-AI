@@ -1,0 +1,7 @@
+# Optional training/evaluation dependencies; install only when developing models.
+torch>=2.2.0
+transformers>=4.40.0
+numpy>=1.24.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+safetensors>=0.4.0
