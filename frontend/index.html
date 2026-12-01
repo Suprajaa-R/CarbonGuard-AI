@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>BlueCarbonGuard — MRV AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   RESET & TOKENS
+═══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#2dd4bf; --teal-d:#0d9488; --teal-dd:#0f766e; --teal-glow:rgba(45,212,191,.35);
+  --bg:#060d0b; --bg2:#0d1714; --bg3:#111e1a;
+  --surf:rgba(255,255,255,.035); --surf2:rgba(255,255,255,.06);
+  --bdr:rgba(255,255,255,.07); --bdr2:rgba(255,255,255,.12);
+  --txt:#e8f5f0; --txt2:rgba(200,235,220,.7); --txt3:rgba(200,235,220,.38);
+  --grn:#4ade80; --amb:#fbbf24; --red:#f87171; --blu:#60a5fa; --pur:#a78bfa;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px; --r-full:9999px;
+  --shadow-teal:0 0 40px rgba(45,212,191,.15);
+  --shadow-card:0 4px 24px rgba(0,0,0,.4);
+  --transition:.2s cubic-bezier(.4,0,.2,1);
+
+  /* Component Colors */
+  --nav-bg: rgba(6,13,11,.6); --nav-bdr: rgba(255,255,255,0.05);
+  --card-grad-1: rgba(13,23,20,0.8); --card-grad-2: rgba(13,23,20,0.4);
+  --card-bdr: rgba(255,255,255,0.06); --card-hover-bdr: rgba(255,255,255,0.15);
+  --metric-grad: rgba(255,255,255,0.03); --shadow-base: rgba(0,0,0,0.2);
+
+  /* Form colors */
+  --input-bg: rgba(255,255,255,0.04);
+  --input-bdr: rgba(255,255,255,0.09);
+  --input-focus-bg: rgba(45,212,191,0.04);
+  --option-bg: #0d1714;
+  --file-zone-bg: rgba(45,212,191,.02);
+  --rbox-bg: rgba(45,212,191,.03);
+  --rbox-bdr: rgba(45,212,191,.15);
+  --rbox-neutral-bg: rgba(255,255,255,0.02);
+  --rbox-neutral-bdr: rgba(255,255,255,0.08);
+  --kv-bdr: rgba(255,255,255,.04);
+}
+
+body.light-mode {
+  --bg: #f3f4f6; --bg2: #ffffff; --bg3: #f9fafb;
+  --surf: rgba(0,0,0,.04); --surf2: rgba(0,0,0,.08);
+  --bdr: rgba(0,0,0,.1); --bdr2: rgba(0,0,0,.2);
+  --txt: #111827; --txt2: #4b5563; --txt3: #9ca3af;
+  --teal: #0d9488; --teal-d: #0f766e; --teal-dd: #115e59;
+  
+  --nav-bg: rgba(255,255,255,.85); --nav-bdr: rgba(0,0,0,0.1);
+  --card-grad-1: rgba(255,255,255,1); --card-grad-2: rgba(249,250,251,1);
+  --card-bdr: rgba(0,0,0,0.08); --card-hover-bdr: rgba(0,0,0,0.2);
+  --metric-grad: rgba(0,0,0,0.02); --shadow-base: rgba(0,0,0,0.05);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+
+  /* Form colors */
+  --input-bg: rgba(0,0,0,0.03);
+  --input-bdr: rgba(0,0,0,0.12);
+  --input-focus-bg: rgba(13,148,136,0.04);
+  --option-bg: #ffffff;
+  --file-zone-bg: rgba(13,148,136,.03);
+  --rbox-bg: rgba(13,148,136,.04);
+  --rbox-bdr: rgba(13,148,136,.2);
+  --rbox-neutral-bg: rgba(0,0,0,0.02);
+  --rbox-neutral-bdr: rgba(0,0,0,0.1);
+  --kv-bdr: rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(45,212,191,.25);border-radius:var(--r-full)}
+
+/* ═══════════════════════════════════════════════════════════
+   LANDING PAGE
+═══════════════════════════════════════════════════════════ */
+#pg-landing{
+  min-height:100vh; position:relative; overflow:hidden; isolation:isolate;
+  background:
+    linear-gradient(to bottom,rgba(6,13,11,.2) 0%,rgba(6,13,11,.55) 45%,rgba(6,13,11,.96) 100%),
+    url('/static/mangrove_bg.png')
+    center/cover no-repeat fixed;
+}
+#pg-landing::before{
+  content:''; position:absolute; inset:0; z-index:1;
+  background:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(45,212,191,.06) 0%,transparent 65%);
+  pointer-events:none;
+}
+.l-nav{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 60px;
+}
+
+.l-logo{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  font-size:1.18rem;font-weight:800;color:#fff;letter-spacing:-.4px;
+  text-decoration:none;
+}
+.l-logo-icon{
+  width:32px;height:32px;
+  background:linear-gradient(135deg,var(--teal-d),var(--teal));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;box-shadow:0 0 16px rgba(45,212,191,.3);
+}
+.l-logo em{color:var(--teal);font-style:normal}
+.l-links{display:flex;gap:36px;align-items:center}
+.l-links a{
+  color:rgba(255,255,255,.6);text-decoration:none;
+  font-size:.875rem;font-weight:500;letter-spacing:.01em;
+  transition:color var(--transition);
+}
+.l-links a:hover{color:#fff}
+.l-cta{
+  padding:9px 22px;border-radius:var(--r-sm);
+  border:1.5px solid rgba(255,255,255,.45);
+  background:transparent;color:#fff;
+  font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;
+  cursor:pointer;letter-spacing:.01em;
+  transition:all var(--transition);
+}
+.l-cta:hover{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.75);
+  box-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+/* HERO */
+.hero{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:96px 32px 64px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.25);
+  border-radius:var(--r-full);padding:5px 16px;
+  font-size:.68rem;font-weight:700;letter-spacing:3.5px;
+  color:var(--teal);text-transform:uppercase;margin-bottom:28px;
+}
+.hero-tag::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--teal);animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,4.2rem);font-weight:900;line-height:1.06;
+  color:#fff;letter-spacing:-1.5px;max-width:860px;margin-bottom:24px;
+}
+.hero h1 .grad{
+  background:linear-gradient(135deg,var(--teal) 0%,#22d3ee 50%,var(--teal) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:rgba(255,255,255,.55);
+  max-width:460px;line-height:1.7;margin-bottom:48px;
+}
+.hero-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:var(--r-full);padding:10px 22px;
+  font-size:.72rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.8);
+  transition:all var(--transition);cursor:default;
+  backdrop-filter:blur(8px);
+}
+.hero-pill:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+.hero-pill .dot{
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-d),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:10px;
+}
+.scroll-hint{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  gap:8px;padding-bottom:48px;color:rgba(255,255,255,.25);
+  font-size:.75rem;letter-spacing:1px;text-transform:uppercase;
+}
+.scroll-mouse{
+  width:22px;height:36px;border:1.5px solid rgba(255,255,255,.25);
+  border-radius:11px;display:flex;justify-content:center;padding-top:5px;
+}
+.scroll-dot{
+  width:3px;height:7px;background:rgba(255,255,255,.5);
+  border-radius:2px;animation:scroll-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-anim{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(6px);opacity:.3}}
+
+/* ═══════════════════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════════════════ */
+#pg-dash{
+  display:none; 
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, rgba(13, 148, 136, 0.08) 0%, transparent 60%), var(--bg);
+}
+/* TOPBAR */
+.d-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:72px;
+  background:var(--nav-bg);
+  border-bottom:1px solid var(--nav-bdr);
+  box-shadow: 0 4px 30px var(--shadow-base);
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.d-logo b{color:var(--teal)}
+.d-nav-right{display:flex;align-items:center;gap:16px}
+.status-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:var(--r-full);
+  font-size:.72rem;font-weight:600;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--grn);
+}
+.status-chip.offline{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:var(--red)}
+.status-chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse-dot 2s infinite}
+.db-chip{font-size:.7rem;color:var(--txt3);background:var(--surf);border:1px solid var(--bdr);padding:3px 10px;border-radius:var(--r-full)}
+.btn-back{
+  padding:6px 14px;border-radius:var(--r-sm);
+  border:1px solid var(--bdr);background:transparent;
+  color:var(--txt2);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:500;
+  cursor:pointer;transition:all var(--transition);
+}
+.btn-back:hover{border-color:var(--bdr2);color:var(--txt);background:var(--surf)}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:32px 40px 16px; max-width: 1400px; margin: 0 auto;}
+.metric-card{
+  background: linear-gradient(145deg, var(--metric-grad) 0%, transparent 100%);
+  border: 1px solid var(--card-bdr); background-color: var(--bg2);
+  border-radius: var(--r-lg); padding: 24px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow-base);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.metric-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--card-glow, rgba(255,255,255,0.1)), transparent);
+  opacity: 0.5; transition: opacity 0.3s ease;
+}
+.metric-card::after{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,var(--card-glow,.1) 0%,transparent 70%);
+  filter: blur(20px); pointer-events: none;
+}
+.metric-card:hover{
+  border-color: var(--card-hover-bdr); 
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow-base), 0 0 20px var(--card-glow, transparent);
+}
+.metric-card:hover::before { opacity: 1; }
+.metric-lbl{font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:8px}
+.metric-val{font-size:2rem;font-weight:800;line-height:1;margin-bottom:4px}
+.metric-sub{font-size:.7rem;color:var(--txt3)}
+.m-teal{color:var(--teal);--card-glow:rgba(45,212,191,.12)}
+.m-blue{color:var(--blu);--card-glow:rgba(96,165,250,.12)}
+.m-amber{color:var(--amb);--card-glow:rgba(251,191,36,.12)}
+.m-green{color:var(--grn);--card-glow:rgba(74,222,128,.12)}
+
+/* TABS */
+.tabs-bar{
+  display:flex; border-bottom:1px solid var(--bdr); 
+  padding:0 40px; gap: 8px; overflow-x:auto; max-width: 1400px; margin: 0 auto 20px;
+}
+.tab-btn{
+  background:transparent; border:none; 
+  color:var(--txt3); font-weight: 600; font-size:.9rem;
+  padding:16px 24px; cursor:pointer; font-family:'Inter',sans-serif;
+  white-space:nowrap; transition:all 0.3s ease; 
+  display:flex; align-items:center; gap:8px;
+  position: relative; border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+.tab-btn::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px;
+  background: var(--teal); border-radius: 3px 3px 0 0;
+  transform: scaleX(0); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tab-btn:hover{color:var(--txt); background: var(--surf);}
+.tab-btn.active{color:var(--teal); background: linear-gradient(180deg, transparent, var(--surf));}
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-pane{display:none; padding:20px 40px 60px; max-width: 1400px; margin: 0 auto; animation:fadeIn .4s cubic-bezier(0.16, 1, 0.3, 1)}
+.tab-pane.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ═══════════════════════════════════════════════════════════
+   CARDS & LAYOUT
+═══════════════════════════════════════════════════════════ */
+#proj-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+  gap: 20px;
+}
+.card{
+  background: linear-gradient(145deg, var(--card-grad-1) 0%, var(--card-grad-2) 100%);
+  border: 1px solid var(--card-bdr);
+  border-radius: var(--r-lg); padding: 30px; margin-bottom: 0;
+  box-shadow: 0 4px 20px var(--shadow-base);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card:hover{
+  border-color: var(--card-hover-bdr); 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--shadow-base);
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-name{font-weight:700;font-size:1.15rem;color:var(--txt);display:flex;align-items:center;gap:10px}
+.card-id{color:var(--txt3);font-weight:400;font-size:.9rem}
+.card-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:.95rem;color:var(--txt2)}
+.card-lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:6px;font-weight:600}
+
+/* BADGE */
+.badge{
+  display:inline-flex;align-items:center;padding:5px 14px;
+  border-radius:var(--r-full);font-size:.75rem;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.b-registered{background:rgba(100,116,139,.15);color:#94a3b8;border:1px solid rgba(100,116,139,.2)}
+.b-analyzing{background:rgba(96,165,250,.12);color:var(--blu);border:1px solid rgba(96,165,250,.2)}
+.b-needs_evidence{background:rgba(251,191,36,.12);color:var(--amb);border:1px solid rgba(251,191,36,.2)}
+.b-ready_for_review{background:rgba(74,222,128,.12);color:var(--grn);border:1px solid rgba(74,222,128,.2)}
+.b-approved{background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.2)}
+.b-rejected{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+
+/* FORM */
+.form-wrap{max-width:700px}
+.fg{margin-bottom:18px}
+.fg label{
+  display:block;font-size:.8rem;color:var(--txt2);
+  margin-bottom:7px;font-weight:500;letter-spacing:.01em;
+}
+.fg label span{color:var(--teal);margin-left:2px}
+.fg input,.fg select,.fg textarea{
+  width:100%; background: var(--input-bg); border: 1px solid var(--input-bdr);
+  border-radius:var(--r-sm); padding:12px 16px;
+  color:var(--txt); font-family:'Inter',sans-serif; font-size:.9rem;
+  outline:none; transition:all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+}
+.fg input:focus,.fg select:focus{
+  border-color:var(--teal); background: var(--input-focus-bg);
+  box-shadow: 0 0 0 4px rgba(45,212,191,.15), inset 0 2px 4px rgba(0,0,0,0.06);
+}
+.fg select option { background: var(--option-bg); color: var(--txt); }
+.frow{display:grid;gap:14px}
+.frow.c3{grid-template-columns:1fr 1fr 1fr}
+.frow.c2{grid-template-columns:1fr 1fr}
+.file-zone{
+  border: 2px dashed rgba(45,212,191,.3); background: var(--file-zone-bg);
+  border-radius: var(--r-md); padding: 32px 20px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.file-zone::before {
+  content:''; position:absolute; inset:0; background: radial-gradient(circle, rgba(45,212,191,0.1) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.file-zone:hover{border-color:var(--teal); background: rgba(45,212,191,.05);}
+.file-zone:hover::before { opacity: 1; }
+.file-zone input{display:none}
+.file-zone-icon{font-size:1.8rem;line-height:1}
+.file-zone-text{font-size:.85rem;color:var(--txt2);font-weight:500}
+.file-zone-sub{font-size:.75rem;color:var(--txt3)}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal-dd) 100%);
+  color:#fff;border:none;border-radius:var(--r-sm);
+  font-weight:600;font-size:.9rem;padding:12px 24px;
+  cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.02em;
+  box-shadow: 0 4px 15px rgba(13,148,136,.3), inset 0 1px 1px rgba(255,255,255,0.2);
+  transition:all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);opacity:0;transition:opacity 0.2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(13,148,136,.5), inset 0 1px 1px rgba(255,255,255,0.2)}
+.btn:hover::after{opacity:1}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-w{width:100%}
+.btn-sm{padding:7px 14px;font-size:.78rem;box-shadow:0 2px 10px rgba(13,148,136,.2)}
+.btn-ghost{background:transparent;border:1px solid var(--bdr);color:var(--txt2);box-shadow:none}
+.btn-ghost:hover{border-color:rgba(45,212,191,.4);color:var(--teal);opacity:1;background:rgba(45,212,191,.05);box-shadow:none}
+.btn-grn{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 4px 20px rgba(22,163,74,.3)}
+.btn-red{background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 4px 20px rgba(220,38,38,.3)}
+.btn-amb{background:linear-gradient(135deg,#d97706,#b45309);box-shadow:0 4px 20px rgba(217,119,6,.3)}
+.btn-pur{background:linear-gradient(135deg,#7c3aed,#6d28d9);box-shadow:0 4px 20px rgba(124,58,237,.3)}
+
+/* RESULT BOXES */
+.rbox{
+  background: var(--rbox-bg); border: 1px solid var(--rbox-bdr);
+  border-radius: var(--r-md); padding: 20px; margin: 12px 0;
+  backdrop-filter: blur(8px);
+}
+.rbox.warn{background:rgba(251,191,36,.04);border-color:rgba(251,191,36,.2)}
+.rbox.danger{background:rgba(239,68,68,.04);border-color:rgba(239,68,68,.2)}
+.rbox.neutral{background:var(--rbox-neutral-bg);border-color:var(--rbox-neutral-bdr)}
+.rbox.success{background:rgba(74,222,128,.04);border-color:rgba(74,222,128,.2)}
+.rlbl{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--txt3);margin-bottom:12px}
+.rval{font-size:1.6rem;font-weight:800;color:var(--teal);line-height:1}
+.rval.warn{color:var(--amb)}.rval.danger{color:var(--red)}.rval.success{color:var(--grn)}
+
+/* KV */
+.kv{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--kv-bdr);
+  font-size:.82rem;color:var(--txt2);
+}
+.kv:last-child{border-bottom:none}
+.kv b,.kv strong{color:var(--txt)}
+
+/* SECTION HEADER */
+.sec-hdr{
+  display:flex;align-items:center;gap:10px;
+  font-size:.78rem;font-weight:700;color:var(--teal);
+  text-transform:uppercase;letter-spacing:1.2px;margin:20px 0 12px;
+}
+.sec-hdr::before{content:'';width:3px;height:14px;background:var(--teal);border-radius:2px}
+.divider{border:none;border-top:1px solid var(--bdr);margin:24px 0}
+
+/* PROGRESS BAR */
+.pbar-wrap{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r-full);height:8px;overflow:hidden;margin:10px 0}
+.pbar-fill{height:100%;border-radius:var(--r-full);transition:width .8s ease}
+
+/* CONFLICT ROW */
+.cfrow{
+  display:flex;gap:12px;padding:12px;border-radius:var(--r-sm);margin-bottom:8px;
+  background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.15);
+}
+.cfrow.crit{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.2)}
+.cf-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+.cf-type{font-size:.78rem;font-weight:700;color:var(--txt);margin-bottom:3px}
+.cf-desc{font-size:.73rem;color:var(--txt2);line-height:1.5}
+.cf-rec{font-size:.7rem;color:var(--teal);margin-top:4px}
+
+/* PIPELINE GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));gap:24px;margin-top:24px}
+.step-card{
+  background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--r-md); padding: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1); backdrop-filter: blur(8px);
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--teal); color: #000;
+  font-size:.7rem;font-weight:800;margin-right:10px;
+  box-shadow: 0 0 10px rgba(45,212,191,.4);
+}
+.step-title{font-size:.75rem;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center}
+
+/* EXPANDER */
+.exp{border:1px solid var(--bdr);border-radius:var(--r-sm);margin-top:10px;overflow:hidden}
+.exp-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;cursor:pointer;
+  font-size:.82rem;font-weight:600;color:var(--txt2);
+  transition:background var(--transition);user-select:none;
+}
+.exp-head:hover{background:var(--surf)}
+.exp-arr{transition:transform var(--transition);font-size:.7rem}
+.exp.open .exp-arr{transform:rotate(90deg)}
+.exp-body{display:none;padding:12px 14px;border-top:1px solid var(--bdr);background:var(--bg)}
+.exp.open .exp-body{display:block}
+
+/* AGENT BUTTONS */
+.agent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.agent-grid.c2{grid-template-columns:repeat(2,1fr)}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  background:var(--bg2);border:1px solid var(--bdr2);
+  border-radius:var(--r-md);padding:14px 18px;
+  font-size:.84rem;color:var(--txt);min-width:260px;max-width:380px;
+  transform:translateY(90px) scale(.95);opacity:0;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;
+  display:flex;align-items:flex-start;gap:10px;
+  box-shadow:var(--shadow-card);
+}
+#toast.show{transform:translateY(0) scale(1);opacity:1}
+#toast .t-icon{font-size:1.1rem;flex-shrink:0}
+#toast .t-msg{flex:1;line-height:1.45}
+#toast.t-ok{border-color:rgba(45,212,191,.35);background:rgba(13,148,136,.15)}
+#toast.t-err{border-color:rgba(239,68,68,.35);background:rgba(220,38,38,.12)}
+#toast.t-wrn{border-color:rgba(251,191,36,.35);background:rgba(217,119,6,.12)}
+
+/* LOADING OVERLAY */
+.loading{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 0;color:var(--txt2);font-size:.85rem;
+}
+.spin{
+  width:18px;height:18px;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.1);border-top-color:var(--teal);
+  border-radius:50%;animation:sp .75s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:80px 20px}
+.empty-icon{font-size:3.5rem;margin-bottom:16px;filter:grayscale(.3)}
+.empty-title{font-size:1.05rem;font-weight:700;color:var(--txt2);margin-bottom:6px}
+.empty-sub{font-size:.85rem;color:var(--txt3);line-height:1.6}
+
+/* CCN */
+.ccn-result{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--r-sm);padding:12px 14px;margin-bottom:8px;
+}
+.ccn-num{font-size:.65rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ccn-text{font-size:.8rem;color:var(--txt2);line-height:1.55}
+
+/* AGENT TIMELINE */
+.timeline-item{
+  display:flex;gap:12px;padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.timeline-item:last-child{border-bottom:none}
+.timeline-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);margin-top:5px;flex-shrink:0;
+}
+.timeline-action{font-size:.78rem;font-weight:600;color:var(--txt);margin-bottom:2px}
+.timeline-detail{font-size:.73rem;color:var(--txt3);line-height:1.5}
+
+/* EVIDENCE TAGS */
+.ev-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.2);
+  border-radius:var(--r-full);padding:3px 10px;
+  font-size:.7rem;font-weight:600;color:var(--teal);margin:2px;
+}
+.ev-tag.miss{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.2);color:var(--red)}
+
+/* DECISION BANNER */
+.decision-banner{
+  border-radius:var(--r-lg);padding:20px 24px;margin-bottom:20px;
+  display:flex;align-items:center;gap:16px;
+}
+.decision-banner.accept{background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(45,212,191,.06));border:1px solid rgba(45,212,191,.3)}
+.decision-banner.flag{background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(251,191,36,.06));border:1px solid rgba(251,191,36,.3)}
+.decision-banner.reject{background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(239,68,68,.06));border:1px solid rgba(239,68,68,.3)}
+.decision-icon{font-size:2rem;flex-shrink:0}
+.decision-text{flex:1}
+.decision-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--txt3);margin-bottom:4px}
+.decision-value{font-size:1.35rem;font-weight:800;color:var(--txt);line-height:1.2}
+.decision-status{font-size:.78rem;color:var(--txt2);margin-top:4px}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .metrics{grid-template-columns:repeat(2,1fr);padding:20px 28px 8px}
+  .tab-pane{padding:20px 28px}
+  .pgrid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .l-nav{padding:20px 24px}
+  .l-links{display:none}
+  .frow.c3,.frow.c2{grid-template-columns:1fr}
+  .agent-grid{grid-template-columns:1fr}
+  .agent-grid.c2{grid-template-columns:1fr}
+  .card-meta{grid-template-columns:1fr 1fr}
+  .tabs-bar{padding:0 16px}
+  .tab-pane,.d-nav{padding:16px 20px}
+  .metrics{padding:16px 20px 8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ LANDING ═══════════════════ -->
+<div id="pg-landing">
+  <nav class="l-nav">
+    <div class="l-logo">
+      <div class="l-logo-icon">🌿</div>
+      Blue<em>Carbon</em>Guard
+    </div>
+    <div class="l-links">
+      <a href="#" class="nav-link" data-tab="projects">Dashboard</a>
+      <a href="#" class="nav-link" data-tab="projects">Projects</a>
+      <a href="#" class="nav-link" data-tab="register">Evidence</a>
+      <a href="#" class="nav-link" data-tab="agents">Agents</a>
+    </div>
+    <button class="l-cta" id="open-dash-btn">Open Dashboard &rarr;</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-tag">Blue Carbon MRV &nbsp;·&nbsp; Agentic AI</div>
+    <h1>Blue Carbon Verification<br><span class="grad">with Multi-Agent Intelligence</span></h1>
+    <p class="hero-sub">Evidence-driven monitoring, carbon assessment and verification across coastal ecosystems.</p>
+    <div class="hero-pills">
+      <span class="hero-pill"><span class="dot">🌿</span> Mangrove</span>
+      <span class="hero-pill"><span class="dot">🌊</span> Seagrass</span>
+      <span class="hero-pill"><span class="dot">🏔</span> Salt Marsh</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ DASHBOARD ═══════════════════ -->
+<div id="pg-dash">
+  <nav class="d-nav">
+    <div class="d-logo">
+      <div class="d-logo-icon">🌿</div>
+      Blue<b>Carbon</b>Guard
+    </div>
+    <div class="d-nav-right">
+      <button class="btn-back" id="theme-toggle" style="margin-right: 8px; font-size: 1rem; padding: 4px 10px;" title="Toggle Light/Dark Mode">☀️</button>
+      <span id="spill" class="status-chip offline"><span class="dot"></span> Offline</span>
+      <span id="dbtxt" class="db-chip">DB: —</span>
+      <button class="btn-back" id="back-btn">← Landing</button>
+    </div>
+  </nav>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="metric-card" style="border-left:4px solid var(--teal)">
+      <div class="metric-lbl">Total Projects</div>
+      <div class="metric-val m-teal" id="m0">—</div>
+      <div class="metric-sub">Registered in system</div>
+    </div>
+    <div class="metric-card" style="border-left:4px solid var(--blu)">
+      <div class="metric-lbl">Analyzing</div>
+      <div class="metric-val m-blue" id="m1">—</div>
+      <div class="metric-sub">Agents working</div>
+    </div>
+    <div class="metric-card" style="border-left:4px solid var(--amb)">
+      <div class="metric-lbl">Needs Evidence</div>
+      <div class="metric-val m-amber" id="m2">—</div>
+      <div class="metric-sub">Gaps detected</div>
+    </div>
+    <div class="metric-card" style="border-left:4px solid var(--grn)">
+      <div class="metric-lbl">Ready for Review</div>
+      <div class="metric-val m-green" id="m3">—</div>
+      <div class="metric-sub">Human queue</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-tab="projects">📊 Projects</button>
+    <button class="tab-btn" data-tab="register">📝 Register</button>
+    <button class="tab-btn" data-tab="agents">🤖 Agent Activity</button>
+    <button class="tab-btn" data-tab="review">🛡 Human Review</button>
+  </div>
+
+  <!-- ── TAB: PROJECTS ── -->
+  <div id="tab-projects" class="tab-pane active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div>
+        <h2 style="font-size:1.15rem;font-weight:700;color:var(--txt)">All Projects</h2>
+        <p style="font-size:.8rem;color:var(--txt3);margin-top:3px">All registered carbon offset projects</p>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="loadProjects()">🔄 Refresh</button>
+    </div>
+    <div id="proj-list"></div>
+  </div>
+
+  <!-- ── TAB: REGISTER ── -->
+  <div id="tab-register" class="tab-pane">
+    <div style="max-width:720px">
+      <h2 style="font-size:1.15rem;font-weight:700;color:var(--txt);margin-bottom:4px">Register New Project</h2>
+      <p style="font-size:.8rem;color:var(--txt3);margin-bottom:24px">Project Understanding Agent will run automatically on registration</p>
+
+      <div class="form-wrap">
+        <div class="fg">
+          <label>Project Name <span>*</span></label>
+          <input id="f-name" type="text" placeholder="e.g., Sundarbans Mangrove Restoration 2024"/>
+        </div>
+        <div class="frow c3">
+          <div class="fg">
+            <label>Ecosystem Type <span>*</span></label>
+            <select id="f-type">
+              <option value="mangrove_restoration">🌿 Mangrove Restoration</option>
+              <option value="afforestation">🌳 Afforestation</option>
+              <option value="reforestation">🌱 Reforestation</option>
+              <option value="seagrass_meadow">🌊 Seagrass Meadow</option>
+              <option value="salt_marsh">🏔 Salt Marsh</option>
+              <option value="coastal_wetland">💧 Coastal Wetland</option>
+              <option value="blue_carbon">🔵 Blue Carbon</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Latitude <span>*</span></label>
+            <input id="f-lat" type="number" value="21.9497" step="0.0001" min="-90" max="90" placeholder="21.9497"/>
+          </div>
+          <div class="fg">
+            <label>Longitude <span>*</span></label>
+            <input id="f-lon" type="number" value="88.2314" step="0.0001" min="-180" max="180" placeholder="88.2314"/>
+          </div>
+        </div>
+        <div class="frow c2">
+          <div class="fg">
+            <label>Baseline Start <span>*</span></label>
+            <input id="f-start" type="date" value="2022-01-01"/>
+          </div>
+          <div class="fg">
+            <label>Monitoring End <span>*</span></label>
+            <input id="f-end" type="date" value="2030-12-31"/>
+          </div>
+        </div>
+
+        <div class="fg" style="margin-top: 10px;">
+          <h3 style="font-size:1.05rem;font-weight:700;color:var(--txt);margin-bottom:12px;display:flex;align-items:center;gap:8px;">
+            Submit Project Proposal
+          </h3>
+          
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;font-size:0.85rem;color:var(--txt2);">
+            <div style="display:flex;align-items:center;gap:10px;"><span>📄</span> Project Description</div>
+            <div style="display:flex;align-items:center;gap:10px;"><span>🗺️</span> Project Boundary</div>
+            <div style="display:flex;align-items:center;gap:10px;"><span>📚</span> Methodology / Baseline</div>
+            <div style="display:flex;align-items:center;gap:10px;"><span>🏷️</span> Ownership & Rights</div>
+            <div style="display:flex;align-items:center;gap:10px;"><span>📊</span> Monitoring Plan</div>
+            <div style="display:flex;align-items:center;gap:10px;"><span>📎</span> Supporting Evidence</div>
+          </div>
+
+          <label class="file-zone" id="file-zone" ondragover="fileDrag(event)" ondrop="fileDrop(event)">
+            <div class="file-zone-icon">↓</div>
+            <div class="file-zone-text" id="flbl">Click to select or drag & drop files</div>
+            <div class="file-zone-sub">PDF, DOCX — Multiple files supported</div>
+            <input id="f-files" type="file" multiple accept=".pdf,.docx" onchange="updateFlbl()"/>
+          </label>
+        </div>
+        <div class="fg">
+          <label>Document Category</label>
+          <select id="f-cat">
+            <option value="project_proposal">Project Proposal</option>
+            <option value="baseline_evidence">Baseline Evidence</option>
+            <option value="coordinates_boundary">Coordinates / Boundary</option>
+            <option value="land_documentation">Land Documentation</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button class="btn btn-w" id="reg-btn" onclick="doRegister()">
+          ✦ Register Project & Run Analysis
+        </button>
+        <div id="reg-out"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB: AGENTS ── -->
+  <div id="tab-agents" class="tab-pane">
+    <div style="display:flex;align-items:flex-end;gap:16px;margin-bottom:24px">
+      <div class="fg" style="max-width:360px;margin-bottom:0">
+        <label>Select Project</label>
+        <select id="apid"></select>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="loadProjects()">🔄 Refresh list</button>
+    </div>
+
+    <div class="sec-hdr">Individual Agents</div>
+    <div class="agent-grid">
+      <button class="btn" onclick="agent('understand')">📋 Project Understanding</button>
+      <button class="btn" onclick="agent('doc')">📄 Document Analysis</button>
+      <button class="btn" onclick="agent('checklist')">✅ Evidence Checklist</button>
+    </div>
+    <div id="r-understand"></div>
+    <div id="r-doc"></div>
+    <div id="r-checklist"></div>
+
+    <div class="agent-grid c2" style="margin-top:10px">
+      <button class="btn" onclick="agent('carbon')">💰 Carbon Calculator</button>
+      <button class="btn" onclick="agent('mrv')">🔬 MRV Verification</button>
+    </div>
+    <div id="r-carbon"></div>
+    <div id="r-mrv"></div>
+
+    <div class="divider"></div>
+
+    <div class="sec-hdr">Full 7-Agent Verification Pipeline</div>
+    <div class="frow" style="max-width:250px;margin-bottom:14px">
+      <div class="fg">
+        <label>Claimed Area (ha) <span style="color:var(--txt3);font-weight:400">— 0 = auto-detect</span></label>
+        <input id="p-area" type="number" value="0" min="0" step="10"/>
+      </div>
+    </div>
+    <button class="btn" id="pipe-btn" onclick="runPipeline()" style="min-width:280px">
+      🚀 Run Full 7-Agent Pipeline
+    </button>
+    <div id="r-pipeline"></div>
+
+    <div class="divider"></div>
+
+    <div class="sec-hdr">Advanced Agents</div>
+    <div class="agent-grid c2">
+      <button class="btn btn-pur" onclick="agent('react')">🧠 ReAct Agent (Autonomous)</button>
+      <button class="btn" style="background:linear-gradient(135deg,#0e7490,#0369a1)" onclick="agent('multi')">👥 Multi-Agent System</button>
+    </div>
+    <div id="r-react"></div>
+    <div id="r-multi"></div>
+
+    <div class="divider"></div>
+
+    <div class="sec-hdr">CCN Scientific Knowledge Base</div>
+    <div style="font-size:.78rem;color:var(--txt3);margin-bottom:12px">Smithsonian Coastal Carbon Network Data Library v1.7.0</div>
+    <div class="frow c2" style="max-width:620px;align-items:flex-end">
+      <div class="fg">
+        <label>Query</label>
+        <input id="ccn-q" type="text" value="mangrove carbon stock tropical waterlogged"/>
+      </div>
+      <div class="fg" style="display:flex;gap:8px;align-items:flex-end">
+        <button class="btn btn-sm" onclick="loadCCN()" style="white-space:nowrap">📥 Load CCN DB</button>
+        <button class="btn btn-sm btn-ghost" onclick="searchCCN()" style="white-space:nowrap">🔍 Search</button>
+      </div>
+    </div>
+    <div id="r-ccn"></div>
+  </div>
+
+  <!-- ── TAB: REVIEW ── -->
+  <div id="tab-review" class="tab-pane">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div>
+        <h2 style="font-size:1.15rem;font-weight:700;color:var(--txt)">Human Review Queue</h2>
+        <p style="font-size:.8rem;color:var(--txt3);margin-top:3px">Projects awaiting your decision</p>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="loadProjects();renderReview()">🔄 Refresh</button>
+    </div>
+    <div id="rev-list"></div>
+  </div>
+</div>
+
+<div id="toast"><span class="t-icon"></span><span class="t-msg"></span></div>
+
+<script>
+/* ════════════════════════════════════════════════════
+   CONFIG & STATE
+════════════════════════════════════════════════════ */
+const API = 'http://127.0.0.1:8000';
+let projects = [];
+let _busy = {};   // per-project request lock
+
+/* ════════════════════════════════════════════════════
+   HELPERS
+════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function toast(msg, type='ok') {
+  const t=$('toast'), icons={ok:'✅',err:'❌',wrn:'⚠️',info:'ℹ️'};
+  t.querySelector('.t-icon').textContent = icons[type]||'ℹ️';
+  t.querySelector('.t-msg').textContent  = msg;
+  t.className = 'show t-'+type;
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.className='', 3500);
+}
+
+function busy(pid) {
+  if(_busy[pid]) { toast('A request is already running for this project, please wait','wrn'); return true; }
+  _busy[pid]=true; return false;
+}
+function free(pid) { delete _busy[pid]; }
+
+function spin(el) { el.disabled=true; el._h=el.innerHTML; el.innerHTML='<span class="spin"></span>'; }
+function unspin(el) { el.disabled=false; el.innerHTML=el._h||el.innerHTML; }
+
+function badge(s) {
+  const labels={registered:'Registered',analyzing:'Analyzing',needs_evidence:'Needs Evidence',ready_for_review:'Ready for Review',approved:'Approved',rejected:'Rejected'};
+  return `<span class="badge b-${s}">${labels[s]||s}</span>`;
+}
+
+const kv = (k,v,extra='') => `<div class="kv"${extra}><span>${k}</span><b>${v}</b></div>`;
+const rlbl = t => `<div class="rlbl">${t}</div>`;
+const secHdr = t => `<div class="sec-hdr">${t}</div>`;
+
+function loading(msg='Working…') {
+  return `<div class="loading"><span class="spin"></span> ${msg}</div>`;
+}
+
+function evTags(list, isMiss=false) {
+  return (list||[]).map(e=>`<span class="ev-tag${isMiss?' miss':''}">${esc(e.replace(/_/g,' '))}</span>`).join('');
+}
+
+/* ════════════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════════════ */
+function openDash(tab) {
+  $('pg-landing').style.display='none';
+  $('pg-dash').style.display='block';
+  if(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+    if(btn) btn.classList.add('active');
+    const pane = $('tab-'+tab);
+    if(pane) pane.classList.add('active');
+    if(tab==='review') renderReview();
+  }
+  init();
+}
+
+$('open-dash-btn').onclick = () => openDash('projects');
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.onclick = (e) => {
+    e.preventDefault();
+    openDash(link.dataset.tab);
+  };
+});
+
+$('back-btn').onclick = () => {
+  $('pg-dash').style.display='none';
+  $('pg-landing').style.display='block';
+};
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-'+btn.dataset.tab).classList.add('active');
+    if(btn.dataset.tab==='review') renderReview();
+  };
+});
+
+/* ════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════ */
+async function init() {
+  await checkHealth();
+  await loadProjects();
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch(`${API}/health`, {signal:AbortSignal.timeout(3000)});
+    const d = await r.json();
+    const ok = d.status==='healthy';
+    $('spill').innerHTML = `<span class="dot"></span> ${ok?'Online':'Degraded'}`;
+    $('spill').className = 'status-chip'+(ok?'':' offline');
+    $('dbtxt').textContent = 'DB: '+(d.database==='healthy'?'healthy':'error');
+  } catch {
+    $('spill').innerHTML='<span class="dot"></span> Offline';
+    $('spill').className='status-chip offline';
+    $('dbtxt').textContent='DB: unreachable';
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   PROJECTS
+════════════════════════════════════════════════════ */
+async function loadProjects() {
+  try {
+    const r = await fetch(`${API}/projects`);
+    if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+    projects = await r.json();
+    updateMetrics();
+    renderProjects();
+    populateSel();
+  } catch(e) {
+    $('proj-list').innerHTML=`<div class="rbox danger">Failed to load projects: ${esc(e.message)}</div>`;
+  }
+}
+
+function updateMetrics() {
+  $('m0').textContent = projects.length;
+  $('m1').textContent = projects.filter(p=>['registered','analyzing'].includes(p.status)).length;
+  $('m2').textContent = projects.filter(p=>p.status==='needs_evidence').length;
+  $('m3').textContent = projects.filter(p=>p.status==='ready_for_review').length;
+}
+
+function renderProjects() {
+  if(!projects.length) {
+    $('proj-list').innerHTML=`<div class="empty-state">
+      <div class="empty-icon">🌊</div>
+      <div class="empty-title">No projects yet</div>
+      <div class="empty-sub">Use the Register tab to add your first blue carbon project.<br>The agents will start working immediately.</div>
+    </div>`; return;
+  }
+  $('proj-list').innerHTML = projects.map(p => {
+    const lat = parseFloat(p.location_lat||0).toFixed(4);
+    const lon = parseFloat(p.location_lon||0).toFixed(4);
+    const docs = p.documents?.length||0;
+    const ptype = (p.project_type||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+    
+    // Dynamic border color based on ecosystem
+    let bCol = 'var(--teal)';
+    if(p.project_type?.includes('mangrove') || p.project_type?.includes('forest')) bCol = 'var(--grn)';
+    else if(p.project_type?.includes('seagrass')) bCol = 'var(--teal)';
+    else if(p.project_type?.includes('marsh') || p.project_type?.includes('wetland')) bCol = 'var(--blu)';
+    else if(p.project_type?.includes('blue_carbon')) bCol = 'var(--pur)';
+    else if(p.project_type?.includes('afforestation') || p.project_type?.includes('reforestation')) bCol = 'var(--amb)';
+    
+    const created = p.created_at ? new Date(p.created_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+    const docHtml = docs ? `
+      <div class="exp" id="exp${p.project_id}">
+        <div class="exp-head" onclick="toggleExp(${p.project_id})">
+          <span>📄 Documents (${docs})</span>
+          <span class="exp-arr">▶</span>
+        </div>
+        <div class="exp-body">
+          ${(p.documents||[]).map(d=>`${kv('📎 '+esc(d.filename), esc(d.doc_type.replace(/_/g,' ')))}`).join('')}
+        </div>
+      </div>` : `<div style="font-size:.77rem;color:var(--txt3);margin-top:10px">No documents uploaded</div>`;
+    return `<div class="card" style="border-left: 4px solid ${bCol};">
+      <div class="card-head">
+        <span class="card-name">🌿 ${esc(p.project_name)}<span class="card-id">&nbsp;#${p.project_id}</span></span>
+        ${badge(p.status||'registered')}
+      </div>
+      <div class="card-meta">
+        <div><div class="card-lbl">Ecosystem</div>${esc(ptype)}</div>
+        <div><div class="card-lbl">Location</div>${lat}, ${lon}</div>
+        <div><div class="card-lbl">Documents</div>${docs} file(s)</div>
+        <div><div class="card-lbl">Baseline</div>${esc(p.baseline_start||'—')}</div>
+        <div><div class="card-lbl">Monitoring End</div>${esc(p.monitoring_end||'—')}</div>
+        <div><div class="card-lbl">Registered</div>${created}</div>
+      </div>
+      ${docHtml}
+      <div style="margin-top: 16px; border-top: 1px solid var(--bdr); padding-top: 16px; display: flex; justify-content: flex-end;">
+        <button class="btn btn-sm" onclick="viewProjectAgents(${p.project_id})">View Agent Analysis →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function viewProjectAgents(pid) {
+  openDash('agents');
+  if($('apid')) $('apid').value = pid;
+  runPipeline();
+}
+
+function toggleExp(id) {
+  const el=$('exp'+id);
+  el.classList.toggle('open');
+}
+
+function populateSel() {
+  $('apid').innerHTML = projects.length
+    ? projects.map(p=>`<option value="${p.project_id}">${esc(p.project_name)} (#${p.project_id})</option>`).join('')
+    : '<option value="">— No projects yet —</option>';
+}
+
+/* ════════════════════════════════════════════════════
+   FILE UPLOAD HELPERS
+════════════════════════════════════════════════════ */
+function updateFlbl() {
+  const f=$('f-files');
+  $('flbl').textContent = f.files.length
+    ? `📎 ${f.files.length} file(s) selected: ${Array.from(f.files).map(x=>x.name).join(', ')}`
+    : 'Click to select or drag & drop files';
+}
+function fileDrag(e) { e.preventDefault(); $('file-zone').style.borderColor='rgba(45,212,191,.6)'; }
+function fileDrop(e) {
+  e.preventDefault();
+  $('file-zone').style.borderColor='';
+  const dt=e.dataTransfer;
+  if(dt.files.length) {
+    $('f-files').files=dt.files;
+    updateFlbl();
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   REGISTER
+════════════════════════════════════════════════════ */
+async function doRegister() {
+  const name = $('f-name').value.trim();
+  if(!name) { toast('Project name is required','wrn'); return; }
+  const start=$('f-start').value, end=$('f-end').value;
+  if(!start||!end) { toast('Please set baseline start and monitoring end dates','wrn'); return; }
+  if(start>=end) { toast('Monitoring End must be after Baseline Start','wrn'); return; }
+
+  const btn=$('reg-btn'); spin(btn);
+  $('reg-out').innerHTML='';
+
+  try {
+    const r = await fetch(`${API}/projects`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        project_name: name,
+        project_type: $('f-type').value,
+        location_lat: parseFloat($('f-lat').value),
+        location_lon: parseFloat($('f-lon').value),
+        baseline_start: start, monitoring_end: end
+      })
+    });
+    if(!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const d = await r.json();
+    const pid=d.project_id, st=d.status||'analyzing';
+
+    // Upload documents if any
+    const files=$('f-files').files;
+    let uploadMsg='';
+    if(files.length) {
+      const fd=new FormData();
+      for(const f of files) fd.append('files',f);
+      fd.append('doc_type',$('f-cat').value);
+      const dr=await fetch(`${API}/projects/${pid}/documents`,{method:'POST',body:fd});
+      if(dr.ok) {
+        const dd=await dr.json();
+        uploadMsg=`<div style="font-size:.8rem;color:var(--teal);margin-top:6px">✓ ${dd.length} document(s) uploaded</div>`;
+      } else {
+        uploadMsg=`<div style="font-size:.8rem;color:var(--amb);margin-top:6px">⚠ Document upload failed</div>`;
+      }
+    }
+
+    const STATUS_MAP={
+      needs_evidence:  {cls:'warn',icon:'⚠️',label:'Needs Evidence',sub:'Upload the missing documents to advance this project'},
+      ready_for_review:{cls:'success',icon:'✅',label:'Ready for Review',sub:'Project is queued for human certification review'},
+      analyzing:       {cls:'neutral',icon:'🔄',label:'Analyzing',sub:'Agents are processing — refresh in a moment'},
+      rejected:        {cls:'danger',icon:'❌',label:'Rejected',sub:'Check Agent Activity for detailed reasons'},
+    };
+    const s=STATUS_MAP[st]||{cls:'neutral',icon:'📋',label:st,sub:''};
+    $('reg-out').innerHTML=`
+    <div class="rbox ${s.cls}" style="margin-top:18px">
+      ${rlbl('Registration Complete')}
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0">
+        <span style="font-size:1.5rem">${s.icon}</span>
+        <div>
+          <div style="font-size:1.05rem;font-weight:800;color:var(--txt)">${esc(name)}</div>
+          <div style="font-size:.78rem;color:var(--txt3)">#${pid}</div>
+        </div>
+        ${badge(st)}
+      </div>
+      <div style="font-size:.82rem;color:var(--txt2)">${s.sub}</div>
+      ${uploadMsg}
+    </div>
+    <p style="font-size:.78rem;color:var(--txt3);margin-top:10px">Switch to <b>Projects</b> tab to view, or <b>Agent Activity</b> to run the full pipeline.</p>`;
+    toast(`"${name}" registered successfully`,'ok');
+    await loadProjects();
+  } catch(e) {
+    $('reg-out').innerHTML=`<div class="rbox danger">${rlbl('Registration Failed')}<div style="font-size:.85rem">${esc(e.message)}</div></div>`;
+    toast('Registration failed: '+e.message,'err');
+  } finally { unspin(btn); }
+}
+
+/* ════════════════════════════════════════════════════
+   INDIVIDUAL AGENTS
+════════════════════════════════════════════════════ */
+function getPid() { return $('apid').value; }
+
+async function agent(type) {
+  const pid=getPid();
+  if(!pid) { toast('Select a project first','wrn'); return; }
+  if(busy(pid)) return;
+
+  const out=$('r-'+type);
+  out.innerHTML=loading();
+
+  try {
+    let r, d;
+    if(type==='understand') {
+      r=await fetch(`${API}/projects/${pid}/understand`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const found=d.available_evidence||[], miss=d.missing_evidence||[];
+      out.innerHTML=`<div class="rbox neutral">
+        ${rlbl('Evidence Classification')}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0">
+          <div style="background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);border-radius:var(--r-sm);padding:12px;text-align:center">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--grn)">${found.length}</div>
+            <div style="font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Found / 6</div>
+          </div>
+          <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:var(--r-sm);padding:12px;text-align:center">
+            <div style="font-size:1.8rem;font-weight:800;color:var(--red)">${miss.length}</div>
+            <div style="font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Missing</div>
+          </div>
+        </div>
+        ${found.length?`<div style="margin-top:8px"><div style="font-size:.7rem;color:var(--txt3);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px">Found</div>${evTags(found)}</div>`:''}
+        ${miss.length?`<div style="margin-top:8px"><div style="font-size:.7rem;color:var(--txt3);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px">Missing</div>${evTags(miss,true)}</div>`:''}
+        ${d.reasoning?`<div style="font-size:.73rem;color:var(--txt3);margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr);line-height:1.5">${esc(d.reasoning)}</div>`:''}
+      </div>`;
+
+    } else if(type==='doc') {
+      r=await fetch(`${API}/projects/${pid}/analyze-documents`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const results=d.results||[];
+      const totalFlags=results.reduce((s,x)=>s+(x.inconsistencies_flagged?.length||0),0);
+      out.innerHTML=`<div class="rbox neutral">
+        ${rlbl('Document Intelligence')}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0">
+          <div style="text-align:center;padding:10px;background:var(--surf);border-radius:var(--r-sm)">
+            <div style="font-size:1.6rem;font-weight:800;color:var(--teal)">${d.documents_analyzed||0}</div>
+            <div style="font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Documents</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:${totalFlags?'rgba(251,191,36,.06)':'rgba(74,222,128,.06)'};border-radius:var(--r-sm)">
+            <div style="font-size:1.6rem;font-weight:800;color:${totalFlags?'var(--amb)':'var(--grn)'}">${totalFlags}</div>
+            <div style="font-size:.7rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Flags</div>
+          </div>
+        </div>
+      </div>
+      ${results.map(doc=>{
+        const hf=doc.inconsistencies_flagged?.length>0;
+        return `<div class="rbox ${hf?'warn':'neutral'}" style="margin-top:6px">
+          ${rlbl(esc(doc.filename||''))}
+          ${kv('Category','<b>'+(doc.category_inferred||'').replace(/_/g,' ')+'</b>')}
+          ${kv('Dates found',doc.dates_extracted?.length||0)}
+          ${kv('Activities','<b>'+(doc.activities_extracted?.join(', ')||'—')+'</b>')}
+          ${hf?`<div style="color:var(--amb);font-size:.75rem;margin-top:6px;display:flex;align-items:center;gap:5px">⚠ ${doc.inconsistencies_flagged.length} inconsistency flag(s) detected</div>`:''}
+        </div>`;
+      }).join('')}`;
+
+    } else if(type==='checklist') {
+      r=await fetch(`${API}/projects/${pid}/knowledge-checklist`);
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const list=d.checklist||[];
+      out.innerHTML=`<div class="rbox neutral">
+        ${rlbl(`Evidence Checklist — ${d.project_type||''} (${list.length} items)`)}
+        ${list.map(i=>{
+          const w=i.weight||1;
+          const col=w>=5?'var(--red)':w>=4?'var(--amb)':w>=3?'var(--teal)':'#94a3b8';
+          const bar='█'.repeat(w)+'░'.repeat(5-w);
+          return kv(esc((i.category||'').replace(/_/g,' ')),
+            `<div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:monospace;font-size:.78rem;color:${col}">${bar}</span>
+              <b style="color:${col}">${w}/5</b>
+            </div>`);
+        }).join('')}
+      </div>`;
+
+    } else if(type==='carbon') {
+      r=await fetch(`${API}/projects/${pid}/calculate-carbon`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const ci=d.carbon_impact||{};
+      out.innerHTML=`
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px">
+        ${[
+          ['Annual Seq.',`${(ci.annual_sequestration||0).toFixed(1)} tCO₂/yr`,'var(--teal)'],
+          ['Carbon Credits',`${(ci.carbon_credits||0).toFixed(0)}`,'var(--grn)'],
+          ['Revenue',`$${(ci.estimated_revenue_usd||0).toLocaleString()}`,'var(--amb)'],
+        ].map(([l,v,c])=>`<div style="background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r-sm);padding:14px;text-align:center">
+          <div style="font-size:1.3rem;font-weight:800;color:${c}">${v}</div>
+          <div style="font-size:.68rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;margin-top:4px">${l}</div>
+        </div>`).join('')}
+      </div>
+      <div class="rbox neutral">
+        ${rlbl('Calculation Details')}
+        ${kv('Confidence',`<b>${(ci.confidence_pct||0).toFixed(0)}%</b>`)}
+        ${kv('Duration',`<b>${ci.duration_years||0} years</b>`)}
+        ${kv('Methodology',`<span style="font-size:.72rem">${esc(ci.methodology||'')}</span>`)}
+      </div>
+      ${(ci.sdg_contributions||[]).length?`<div class="rbox neutral" style="margin-top:8px">
+        ${rlbl('SDG Contributions')}
+        ${(ci.sdg_contributions||[]).map(s=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.8rem;color:var(--txt2)">
+          <span>SDG ${s.goal} — ${esc(s.name)}</span>
+          <b style="color:var(--teal)">${s.score}/100</b>
+        </div>`).join('')}
+      </div>`:''}`;
+
+    } else if(type==='mrv') {
+      r=await fetch(`${API}/projects/${pid}/mrv-verify`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const rep=d.mrv_report||{}, sc=parseFloat(rep.overall_score||0);
+      const cls=sc>=0.8?'success':sc>=0.55?'warn':'danger';
+      const vcls=sc>=0.8?'success':sc>=0.55?'warn':'danger';
+      const barCol=sc>=0.8?'var(--grn)':sc>=0.55?'var(--amb)':'var(--red)';
+      out.innerHTML=`<div class="rbox ${cls}">
+        ${rlbl('MRV Overall Score')}
+        <div class="rval ${vcls}">${(sc*100).toFixed(1)}%</div>
+        <div style="margin-top:8px;font-size:.85rem;color:var(--txt)">${esc(rep.decision||'')}</div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${(sc*100).toFixed(1)}%;background:${barCol}"></div></div>
+      ${(rep.recommendations||[]).length?`<div style="margin:10px 0">${(rep.recommendations||[]).map(x=>`<div style="font-size:.8rem;color:var(--txt2);padding:4px 0;display:flex;gap:8px"><span style="color:var(--teal)">→</span><span>${esc(x)}</span></div>`).join('')}</div>`:''}
+      ${(rep.criteria_results||[]).map(cr=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.82rem">
+        <span>${cr.passed?'✅':'❌'}</span>
+        <div style="flex:1">
+          <b style="color:var(--txt)">${esc((cr.criteria||'').replace(/_/g,' '))}</b>
+          <span style="color:var(--txt3);margin-left:8px">— ${cr.evaluated===false||cr.score==null?'not evaluated':parseFloat(cr.score).toFixed(2)}</span>
+          <div style="font-size:.72rem;color:var(--txt3);margin-top:2px">${esc(cr.details||'')}</div>
+        </div>
+      </div>`).join('')}`;
+
+    } else if(type==='react') {
+      r=await fetch(`${API}/projects/${pid}/verify-agentic`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const res=d.result||{};
+      out.innerHTML=`<div class="rbox neutral">
+        ${rlbl('ReAct Agent (Reasoning + Acting)')}
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0">
+          ${[['Status',res.status||'—'],['Iterations',res.iterations||0],['Actions',res.actions_taken||0],['LLM',d.llm_backend?.backend||'N/A']].map(([k,v])=>`<div style="background:var(--surf);border-radius:var(--r-sm);padding:10px">
+            <div style="font-size:.65rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">${k}</div>
+            <div style="font-size:.92rem;font-weight:700;color:var(--txt)">${esc(String(v))}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      ${(res.reasoning_trace||[]).length?`<div style="margin-top:8px">
+        ${rlbl('Reasoning Trace')}
+        <div class="rbox neutral">
+          ${(res.reasoning_trace||[]).slice(0,6).map(s=>`<div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div>
+              <div class="timeline-action">${esc(s.action||'')}</div>
+              <div class="timeline-detail">${esc((s.reflection||'').substring(0,80))}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`:''}`;
+
+    } else if(type==='multi') {
+      r=await fetch(`${API}/projects/${pid}/verify-multi-agent`,{method:'POST'});
+      if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+      d=await r.json();
+      const rep=d.result||{}, sc=parseFloat(rep.completeness_score||0);
+      const scol=sc>=0.8?'var(--grn)':sc>=0.5?'var(--amb)':'var(--red)';
+      out.innerHTML=`<div class="rbox neutral">
+        ${rlbl('Multi-Agent System')}
+        <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin:10px 0">
+          <div>
+            ${kv('Decision',`<b>${esc(rep.decision||'—')}</b>`)}
+            ${kv('Completeness',`<b style="color:${scol}">${(sc*100).toFixed(1)}%</b>`)}
+            ${kv('Agents',(rep.agents_involved||[]).map(a=>`<span style="background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.2);border-radius:4px;padding:1px 7px;font-size:.72rem;margin:1px">${esc(a)}</span>`).join(' '))}
+          </div>
+          <div style="text-align:center;min-width:70px">
+            <div style="font-size:1.8rem;font-weight:800;color:${scol}">${(sc*100).toFixed(0)}%</div>
+            <div style="font-size:.65rem;color:var(--txt3)">Complete</div>
+          </div>
+        </div>
+        ${rep.recommendation?kv('Recommendation',`<span style="color:var(--txt2)">${esc(rep.recommendation)}</span>`):''}
+      </div>
+      ${(rep.evidence_missing||[]).length?`<div class="rbox warn" style="margin-top:8px">
+        ${rlbl('Missing Evidence')}
+        ${evTags(rep.evidence_missing,true)}
+      </div>`:''}`;
+    }
+
+    toast(`Agent completed successfully`,'ok');
+  } catch(e) {
+    $('r-'+type).innerHTML=`<div class="rbox danger">${rlbl('Error')}<div style="font-size:.85rem">${esc(e.message)}</div></div>`;
+    toast('Agent failed: '+e.message,'err');
+  } finally { free(pid); }
+}
+
+/* ════════════════════════════════════════════════════
+   FULL PIPELINE
+════════════════════════════════════════════════════ */
+async function runPipeline() {
+  const pid=getPid();
+  if(!pid) { toast('Select a project first','wrn'); return; }
+  if(busy(pid)) return;
+
+  const btn=$('pipe-btn'), out=$('r-pipeline');
+  spin(btn);
+  out.innerHTML=loading('Running 7-agent pipeline… this may take up to 90 seconds');
+
+  try {
+    const area=$('p-area').value||'0';
+    const r=await fetch(`${API}/projects/${pid}/full-verification?claimed_area_ha=${area}`,{method:'POST'});
+    if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+    const data=await r.json();
+
+    const dec=data.final_decision||'N/A', ps=data.project_status||'';
+    const ICONS={READY_FOR_REVIEW:'✅',FLAG_FOR_REVIEW:'⚠️',REQUEST_EVIDENCE:'📋'};
+    const BCLASS={READY_FOR_REVIEW:'accept',FLAG_FOR_REVIEW:'flag',REQUEST_EVIDENCE:'flag'};
+    const st=data.pipeline_steps||{};
+    const s1=st['1_document_understanding']||{};
+    const s2=st['2_mrv_score']||{};
+    const s3=st['3_geo_agent']||{};
+    const s4=st['4_satellite_agent']||{};
+    const s5=st['5_carbon_agent']||{};
+    const s6=st['6_contradiction_agent']||{};
+    const s7=st['7_reflection_agent']||{};
+
+    const sc2=parseFloat(s2.score||0);
+    const hasDelta=s3.delta_pct!==null&&s3.delta_pct!==undefined;
+    const delta=hasDelta?parseFloat(s3.delta_pct):null;
+    const dcol=!hasDelta?'var(--txt3)':delta>25?'var(--red)':delta>12?'var(--amb)':'var(--grn)';
+    const hasNdvi=typeof s4.ndvi_change==='number';
+    const ndvi=hasNdvi?s4.ndvi_change:null;
+    const isSatelliteUnavailable=s4.data_source==='unavailable';
+    const ncol=!hasNdvi?'var(--txt3)':ndvi< -0.05?'var(--amb)':ndvi<0.05?'var(--txt2)':'var(--teal)';
+    const ncrit=parseInt(s6.critical||0), nwarn=parseInt(s6.warnings||0);
+    const ccol=ncrit?'var(--red)':nwarn?'var(--amb)':'var(--grn)';
+    const d7=s7.decision||'';
+
+    const stepCard=(num,title,html)=>`<div class="step-card">
+      <div class="step-title"><span class="step-num">${num}</span>${title}</div>
+      ${html}
+    </div>`;
+
+    out.innerHTML=`
+    <div class="decision-banner ${BCLASS[dec]||'flag'}">
+      <div class="decision-icon">${ICONS[dec]||'❓'}</div>
+      <div class="decision-text">
+        <div class="decision-label">Pipeline Decision</div>
+        <div class="decision-value">${dec.replace(/_/g,' ')}</div>
+        <div class="decision-status">Project status updated to: <b style="color:var(--txt)">${esc(ps)}</b></div>
+      </div>
+      ${badge(ps)}
+    </div>
+    <div class="pgrid">
+      ${stepCard(1,'Document Understanding',`
+        <div style="display:flex;gap:12px;margin-bottom:10px">
+          <div style="flex:1;text-align:center;padding:10px;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.15);border-radius:var(--r-sm)">
+            <div style="font-size:1.4rem;font-weight:800;color:var(--grn)">${(s1.available_evidence||[]).length}<span style="font-size:.9rem;color:var(--txt3)">/6</span></div>
+            <div style="font-size:.65rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Found</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:10px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.15);border-radius:var(--r-sm)">
+            <div style="font-size:1.4rem;font-weight:800;color:var(--red)">${(s1.missing_evidence||[]).length}</div>
+            <div style="font-size:.65rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">Missing</div>
+          </div>
+        </div>
+        <div>${evTags(s1.available_evidence)}</div>
+        ${(s1.missing_evidence||[]).length?`<div style="margin-top:6px">${evTags(s1.missing_evidence,true)}</div>`:''}
+      `)}
+
+      ${stepCard(2,'MRV Score',`
+        <div class="rval ${sc2>=0.8?'success':sc2>=0.55?'warn':'danger'}" style="margin-bottom:8px">${(sc2*100).toFixed(1)}%</div>
+        <div class="pbar-wrap"><div class="pbar-fill" style="width:${(sc2*100).toFixed(1)}%;background:${sc2>=0.8?'var(--grn)':sc2>=0.55?'var(--amb)':'var(--red)'}"></div></div>
+        <div style="font-size:.73rem;color:var(--txt3);margin-top:8px">${esc((s2.decision||'').substring(0,65))}</div>
+      `)}
+
+      ${stepCard(3,'Geo Agent',`
+        ${kv('Claimed',`<b>${s3.claimed_ha||'—'} ha</b>`)}
+        ${kv('Measured',`<b>${s3.measured_ha??'—'} ha</b>`)}
+        ${kv('Area delta',`<b style="color:${dcol}">${hasDelta?delta.toFixed(1)+'%':'Unavailable'}</b>`)}
+        <div style="font-size:.68rem;color:var(--txt3)">${esc(s3.method||'')}</div>
+      `)}
+
+      ${stepCard(4,'Sentinel-2 NDVI Context',`
+        ${kv('NDVI Change',`<b style="color:${ncol}">${hasNdvi?(ndvi>0?'+':'')+ndvi.toFixed(3):'Unavailable'}</b>`)}
+        ${kv('Detected area',`<b>${s4.detected_ha||'—'} ha</b>`)}
+        ${kv('Vegetation',`<b style="color:${ncol}">${esc(s4.health||'—')}</b>`)}
+        <div style="font-size:.68rem;color:var(--txt3)">Source: ${esc(s4.data_source||'unknown')}. Coordinate buffer only; not a measured project boundary.</div>
+        ${isSatelliteUnavailable&&s4.availability_reason?`<div style="font-size:.72rem;color:var(--amb);margin-top:6px">${esc(s4.availability_reason)}</div>`:''}
+        ${s4.observation_metadata?.baseline_window?`<div style="font-size:.68rem;color:var(--txt3);margin-top:5px">Baseline: ${esc(s4.observation_metadata.baseline_window)} · Later: ${esc(s4.observation_metadata.monitoring_window)}</div>`:''}
+        ${(s4.flags||[]).map(f=>`<div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:var(--r-sm);padding:6px 10px;font-size:.73rem;color:var(--amb);margin-top:6px">ⓘ ${esc(f)}</div>`).join('')}
+      `)}
+
+      ${stepCard(5,'Carbon Agent',`
+        ${kv('Annual Seq. estimate',`<b style="color:var(--teal)">${s5.annual_sequestration==null?'Unavailable':parseFloat(s5.annual_sequestration).toFixed(1)+' tCO₂/yr'}</b>`)}
+        ${kv('Credits estimate',`<b style="color:var(--grn)">${s5.credits==null?'—':parseFloat(s5.credits).toFixed(0)}</b>`)}
+        ${kv('Revenue estimate',`<b style="color:var(--amb)">${s5.revenue_usd==null?'—':'$'+parseFloat(s5.revenue_usd).toLocaleString()}</b>`)}
+        <div style="font-size:.68rem;color:var(--txt3)">${s5.area_basis==='unavailable'?'Unavailable without an area claim.':'Based on claimed area; not measured project carbon.'}</div>
+      `)}
+
+      ${stepCard(6,'Contradiction Agent',`
+        <div style="display:flex;gap:10px;margin-bottom:10px">
+          ${[['Total',s6.conflicts_found||0,ccol],['Critical',ncrit,'var(--red)'],['Warnings',nwarn,'var(--amb)']].map(([l,v,c])=>`<div style="flex:1;text-align:center;padding:8px;background:var(--surf);border-radius:var(--r-sm)">
+            <div style="font-size:1.3rem;font-weight:800;color:${c}">${v}</div>
+            <div style="font-size:.62rem;color:var(--txt3);text-transform:uppercase;letter-spacing:1px">${l}</div>
+          </div>`).join('')}
+        </div>
+        ${(s6.conflicts||[]).slice(0,3).map(c=>`<div class="cfrow${c.severity==='CRITICAL'?' crit':''}">
+          <div class="cf-icon">${c.severity==='CRITICAL'?'🔴':'🟡'}</div>
+          <div>
+            <div class="cf-type">${esc((c.conflict_type||'').replace(/_/g,' '))}</div>
+            <div class="cf-desc">${esc((c.description||'').substring(0,90))}</div>
+          </div>
+        </div>`).join('')}
+      `)}
+
+      ${stepCard(7,'Reflection Agent',`
+        <div class="rbox ${d7==='READY_FOR_REVIEW'?'success':'warn'}" style="margin-bottom:10px">
+          <div style="font-size:1rem;font-weight:800;color:var(--txt)">${d7.replace(/_/g,' ')}</div>
+          <div style="font-size:.78rem;color:var(--txt2);margin-top:4px">Recommendation only · human review remains required</div>
+        </div>
+        <div style="font-size:.75rem;color:var(--txt3);line-height:1.55;margin-bottom:10px">${esc((s7.reasoning||'').substring(0,160))}</div>
+        ${(s7.evidence_requests||[]).map(a=>`<div style="display:flex;gap:7px;font-size:.77rem;color:var(--txt2);padding:3px 0"><span style="color:var(--teal)">→</span>Provide ${esc(a.replace(/_/g,' '))}</div>`).join('')}
+      `)}
+    </div>`;
+    toast('Pipeline complete!','ok');
+    await loadProjects();
+  } catch(e) {
+    out.innerHTML=`<div class="rbox danger">${rlbl('Pipeline Failed')}<div style="font-size:.85rem">${esc(e.message)}</div></div>`;
+    toast('Pipeline failed: '+e.message,'err');
+  } finally { free(pid); unspin(btn); }
+}
+
+/* ════════════════════════════════════════════════════
+   CCN
+════════════════════════════════════════════════════ */
+async function loadCCN() {
+  $('r-ccn').innerHTML=loading('Loading CCN database… (30-60s)');
+  try {
+    const r=await fetch(`${API}/projects/admin/load-ccn-knowledge?max_rows=200`,{method:'POST'});
+    if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+    const d=await r.json();
+    $('r-ccn').innerHTML=`<div class="rbox success">${rlbl('CCN Database Loaded')}<div style="font-size:.82rem;color:var(--txt2)">${esc(JSON.stringify(d.stats||d).substring(0,300))}</div></div>`;
+    toast('CCN database loaded successfully','ok');
+  } catch(e) {
+    $('r-ccn').innerHTML=`<div class="rbox danger">Load failed: ${esc(e.message)}</div>`;
+    toast('CCN load failed','err');
+  }
+}
+
+async function searchCCN() {
+  const q=($('ccn-q').value||'').trim();
+  if(!q) { toast('Enter a search query','wrn'); return; }
+  $('r-ccn').innerHTML=loading('Querying CCN knowledge base…');
+  try {
+    const r=await fetch(`${API}/projects/admin/ccn-query?q=${encodeURIComponent(q)}`);
+    if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+    const d=await r.json();
+    const results=d.results||[];
+    if(!results.length) { $('r-ccn').innerHTML=`<div class="rbox neutral">No results — load CCN DB first.</div>`; return; }
+    $('r-ccn').innerHTML=`<div style="font-size:.72rem;color:var(--txt3);margin-bottom:10px">Source: ${esc(d.source||'')} · ${results.length} result(s)</div>`+
+      results.map((res,i)=>`<div class="ccn-result">
+        <div class="ccn-num">Result ${i+1}</div>
+        <div class="ccn-text">${esc(String(res).substring(0,300))}</div>
+      </div>`).join('');
+    toast(`${results.length} CCN results found`,'ok');
+  } catch(e) {
+    $('r-ccn').innerHTML=`<div class="rbox danger">Query failed: ${esc(e.message)}</div>`;
+    toast('CCN query failed','err');
+  }
+}
+
+/* ════════════════════════════════════════════════════
+   HUMAN REVIEW
+════════════════════════════════════════════════════ */
+function renderReview() {
+  const review=projects.filter(p=>p.status==='ready_for_review');
+  if(!review.length) {
+    $('rev-list').innerHTML=`<div class="empty-state">
+      <div class="empty-icon">🛡</div>
+      <div class="empty-title">No projects in the review queue</div>
+      <div class="empty-sub">Projects appear here after passing the full verification pipeline.<br>Run the pipeline on a project to queue it for human review.</div>
+    </div>`; return;
+  }
+  $('rev-list').innerHTML=`<p style="font-size:.8rem;color:var(--txt3);margin-bottom:20px">${review.length} project(s) awaiting your decision</p>`+
+  review.map(p=>`
+    <div class="card" id="rev-card-${p.project_id}">
+      <div class="card-head">
+        <span class="card-name">📋 ${esc(p.project_name)}<span class="card-id"> #${p.project_id}</span></span>
+        ${badge(p.status||'ready_for_review')}
+      </div>
+      <div class="card-meta">
+        <div><div class="card-lbl">Type</div>${esc((p.project_type||'').replace(/_/g,' '))}</div>
+        <div><div class="card-lbl">Location</div>${parseFloat(p.location_lat||0).toFixed(4)}, ${parseFloat(p.location_lon||0).toFixed(4)}</div>
+        <div><div class="card-lbl">Documents</div>${p.documents?.length||0}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px">
+        <button class="btn btn-grn" onclick="doReview(${p.project_id},'approve',this)">✅ Approve</button>
+        <button class="btn btn-red" onclick="doReview(${p.project_id},'reject',this)">❌ Reject</button>
+        <button class="btn btn-amb" onclick="doReview(${p.project_id},'request_evidence',this)">📤 Request Evidence</button>
+      </div>
+      <div id="rev-result-${p.project_id}"></div>
+    </div>`).join('');
+}
+
+async function doReview(pid, decision, btn) {
+  spin(btn);
+  try {
+    const r=await fetch(`${API}/projects/${pid}/review`,{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({decision, reviewer:'human', comments:''})
+    });
+    if(!r.ok) throw new Error((await r.json()).detail||r.statusText);
+    const d=await r.json();
+    const msgs={approve:'Project approved ✅ — status set to Approved',reject:'Project rejected ❌ — status set to Rejected',request_evidence:'Evidence requested 📤 — project returned to Needs Evidence'};
+    $('rev-result-'+pid).innerHTML=`<div class="rbox ${decision==='approve'?'success':decision==='reject'?'danger':'warn'}" style="margin-top:12px">
+      ${msgs[decision]||'Decision recorded'}
+      <div style="font-size:.75rem;color:var(--txt3);margin-top:4px">Status → <b>${d.new_project_status}</b></div>
+    </div>`;
+    toast(msgs[decision]||'Decision saved', decision==='approve'?'ok':decision==='reject'?'err':'wrn');
+    await loadProjects();
+    setTimeout(()=>renderReview(), 1500);
+  } catch(e) {
+    $('rev-result-'+pid).innerHTML=`<div class="rbox danger">Failed: ${esc(e.message)}</div>`;
+    toast('Review action failed','err');
+    unspin(btn);
+  }
+}
+
+/* THEME TOGGLE LOGIC */
+const themeToggleBtn = $('theme-toggle');
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme === 'light') {
+  document.body.classList.add('light-mode');
+  if(themeToggleBtn) themeToggleBtn.innerText = '🌙';
+}
+
+if(themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    let theme = 'dark';
+    if (document.body.classList.contains('light-mode')) {
+      theme = 'light';
+      themeToggleBtn.innerText = '🌙';
+    } else {
+      themeToggleBtn.innerText = '☀️';
+    }
+    localStorage.setItem('theme', theme);
+  });
+}
+
+</script>
+</body>
+</html>
