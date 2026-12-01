@@ -1,0 +1,64 @@
+# CarbonGuard AI MRV Evidence Checklist Configuration
+# Configurable data per Guardrail G-3 (Not hardcoded in agent logic)
+
+afforestation:
+  - category: "project_documentation"
+    weight: 5
+    description: "Official Project Proposal / Design Document describing site selection and tree species."
+    source_note: "Verra VM0047 / CCTS Guidelines §4.1"
+
+  - category: "monitoring_evidence"
+    weight: 4
+    description: "Periodic monitoring report detailing growth progress, field measurements, or maintenance activities."
+    source_note: "Verra VM0047 Monitoring Protocol"
+
+  - category: "project_boundary"
+    weight: 5
+    description: "Geographic coordinates or boundary spatial metadata (lat/lon point buffer or polygon)."
+    source_note: "Geospatial MRV Requirement"
+
+  - category: "land_documentation"
+    weight: 5
+    description: "Land ownership deed, lease agreement, or official land use authorization."
+    source_note: "Legal Land Rights Verification"
+
+  - category: "baseline_evidence"
+    weight: 3
+    description: "Historical land use / baseline vegetation assessment prior to project start."
+    source_note: "Additionality & Baseline Assessment"
+
+  - category: "satellite_observation"
+    weight: 4
+    description: "Satellite-derived vegetation indicator (e.g., NDVI baseline vs. monitoring comparison)."
+    source_note: "Remote Sensing Vegetation Monitoring"
+
+reforestation:
+  - category: "project_documentation"
+    weight: 5
+    description: "Official Project Proposal / Design Document describing site selection and tree species."
+    source_note: "Verra VM0047 / CCTS Guidelines §4.1"
+
+  - category: "monitoring_evidence"
+    weight: 4
+    description: "Periodic monitoring report detailing growth progress, field measurements, or maintenance activities."
+    source_note: "Verra VM0047 Monitoring Protocol"
+
+  - category: "project_boundary"
+    weight: 5
+    description: "Geographic coordinates or boundary spatial metadata (lat/lon point buffer or polygon)."
+    source_note: "Geospatial MRV Requirement"
+
+  - category: "land_documentation"
+    weight: 5
+    description: "Land ownership deed, lease agreement, or official land use authorization."
+    source_note: "Legal Land Rights Verification"
+
+  - category: "baseline_evidence"
+    weight: 3
+    description: "Historical land use / baseline vegetation assessment prior to project start."
+    source_note: "Additionality & Baseline Assessment"
+
+  - category: "satellite_observation"
+    weight: 4
+    description: "Satellite-derived vegetation indicator (e.g., NDVI baseline vs. monitoring comparison)."
+    source_note: "Remote Sensing Vegetation Monitoring"
